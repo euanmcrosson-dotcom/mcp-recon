@@ -742,10 +742,7 @@ fn implies_code_execution(tool: &Tool) -> bool {
         .as_deref()
         .unwrap_or("")
         .to_ascii_lowercase();
-    if NON_EXECUTION_DISCLAIMERS.iter().any(|t| desc.contains(t)) {
-        return false;
-    }
-    true
+    !NON_EXECUTION_DISCLAIMERS.iter().any(|t| desc.contains(t))
 }
 
 /// R7 -- Code / command execution surface.
