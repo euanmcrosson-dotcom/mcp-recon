@@ -16,63 +16,56 @@
  */
 
 export {
-	type ServerSpec,
-	parseServerSpec,
-	openClient,
-	closeClient,
-} from "./transport.js";
-
-export {
-	type ToolInventory,
-	type EnumeratedTool,
-	type EnumerateOptions,
-	enumerate,
-	INVENTORY_SCHEMA,
-	DEFAULT_ENUMERATE_TIMEOUT_MS,
-	DEFAULT_MAX_DESCRIPTION_CHARS,
-	TRUNCATION_MARKER,
-} from "./enumerate.js";
-
-export {
-	type FuzzAxis,
-	type FuzzCall,
-	type FuzzOutcome,
-	type FuzzResults,
-	type FuzzToolSummary,
-	type FuzzOptions,
-	fuzz,
-	FUZZ_SCHEMA,
-} from "./fuzz/index.js";
-
-export {
-	type AuthorityLevel,
-	type Classification,
-	type ClassificationResults,
-	type DataClass,
-	classify,
-	noisyOr,
-	synthesizeCaveat,
-	CLASSIFICATION_SCHEMA,
-} from "./classify/index.js";
-
-export {
-	type RenderInput,
-	renderMarkdown,
-} from "./report/index.js";
-
-export {
+	CAVEATS_SCHEMA,
 	type CaveatBindings,
 	type CaveatPlan,
 	type CaveatsResults,
 	type FlagReason,
 	planCaveats,
-	CAVEATS_SCHEMA,
 } from "./caveats/index.js";
-
 export { renderCaveatsMarkdown } from "./caveats/render.js";
-
 export {
-	type ScanResult,
+	type AuthorityLevel,
+	CLASSIFICATION_SCHEMA,
+	type Classification,
+	type ClassificationResults,
+	classify,
+	type DataClass,
+	noisyOr,
+	synthesizeCaveat,
+} from "./classify/index.js";
+export {
+	DEFAULT_ENUMERATE_TIMEOUT_MS,
+	DEFAULT_MAX_DESCRIPTION_CHARS,
+	type EnumeratedTool,
+	type EnumerateOptions,
+	enumerate,
+	INVENTORY_SCHEMA,
+	type ToolInventory,
+	TRUNCATION_MARKER,
+} from "./enumerate.js";
+export {
+	FUZZ_SCHEMA,
+	type FuzzAxis,
+	type FuzzCall,
+	type FuzzOptions,
+	type FuzzOutcome,
+	type FuzzResults,
+	type FuzzToolSummary,
+	fuzz,
+} from "./fuzz/index.js";
+export {
+	type RenderInput,
+	renderMarkdown,
+} from "./report/index.js";
+export {
 	type ScanOptions,
+	type ScanResult,
 	scan,
 } from "./scan/index.js";
+export {
+	closeClient,
+	openClient,
+	parseServerSpec,
+	type ServerSpec,
+} from "./transport.js";

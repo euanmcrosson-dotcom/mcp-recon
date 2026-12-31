@@ -16,7 +16,10 @@
  */
 
 import * as fs from "node:fs";
-
+import type { CaveatBindings } from "../caveats/types.js";
+import type { ClassificationResults } from "../classify/types.js";
+import type { ToolInventory } from "../enumerate.js";
+import type { FuzzResults } from "../fuzz/types.js";
 import {
 	CAVEATS_SCHEMA,
 	CLASSIFICATION_SCHEMA,
@@ -31,11 +34,6 @@ import {
 	renderMarkdown,
 	scan,
 } from "../index.js";
-
-import type { CaveatBindings } from "../caveats/types.js";
-import type { ClassificationResults } from "../classify/types.js";
-import type { ToolInventory } from "../enumerate.js";
-import type { FuzzResults } from "../fuzz/types.js";
 
 function usage(): never {
 	process.stderr.write(

@@ -8,8 +8,8 @@
  * drop tools.
  */
 import {
-	type JsonRpcRequest,
 	initializeResponse,
+	type JsonRpcRequest,
 	runStdioLoop,
 } from "./_lib.js";
 

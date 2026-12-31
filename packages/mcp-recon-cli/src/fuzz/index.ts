@@ -32,7 +32,6 @@ import {
 } from "./schema.js";
 import type { FuzzAxis, FuzzCall, FuzzOutcome, FuzzResults } from "./types.js";
 
-export { FUZZ_SCHEMA } from "./types.js";
 export type {
 	FuzzAxis,
 	FuzzCall,
@@ -40,6 +39,7 @@ export type {
 	FuzzResults,
 	FuzzToolSummary,
 } from "./types.js";
+export { FUZZ_SCHEMA } from "./types.js";
 
 export interface FuzzOptions {
 	/** Per-tool call budget. Default: 200. */

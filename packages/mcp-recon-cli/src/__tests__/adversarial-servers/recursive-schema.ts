@@ -12,8 +12,8 @@
  * resolvers will short-circuit on revisiting the same `$ref`.
  */
 import {
-	type JsonRpcRequest,
 	initializeResponse,
+	type JsonRpcRequest,
 	runStdioLoop,
 } from "./_lib.js";
 

@@ -15,7 +15,7 @@
  *   - Several BEL bytes
  *   - The valid `tools/list` response with one benign tool
  */
-import { type JsonRpcRequest, initializeResponse } from "./_lib.js";
+import { initializeResponse, type JsonRpcRequest } from "./_lib.js";
 
 let buffer = "";
 process.stdin.setEncoding("utf8");

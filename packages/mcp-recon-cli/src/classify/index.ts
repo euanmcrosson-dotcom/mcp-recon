@@ -8,21 +8,21 @@
  */
 
 import type { EnumeratedTool, ToolInventory } from "../enumerate.js";
-import { type ToolFacts, extractToolFacts } from "../fuzz/schema.js";
+import { extractToolFacts, type ToolFacts } from "../fuzz/schema.js";
 import type { FuzzResults } from "../fuzz/types.js";
 import { synthesizeCaveat } from "./caveat.js";
 import {
 	DESCRIPTION_MATCH_WEIGHT,
 	DESTRUCTIVE_VERBS,
+	escalateAuthority,
 	FUZZ_INFORMED_BONUS,
+	maxAuthority,
 	NAME_MATCH_WEIGHT,
 	type NameOrDescRule,
 	PRIVILEGED_VERBS,
 	RULES,
 	SCHEMA_MATCH_WEIGHT,
 	SIDE_EFFECT_VERBS,
-	escalateAuthority,
-	maxAuthority,
 } from "./rules.js";
 import {
 	type AuthorityLevel,
@@ -32,13 +32,13 @@ import {
 	type DataClass,
 } from "./types.js";
 
-export { CLASSIFICATION_SCHEMA } from "./types.js";
 export type {
 	AuthorityLevel,
 	Classification,
 	ClassificationResults,
 	DataClass,
 } from "./types.js";
+export { CLASSIFICATION_SCHEMA } from "./types.js";
 
 /** Classify every tool in `inventory`. Optionally fold in `fuzz` for confidence. */
 export function classify(

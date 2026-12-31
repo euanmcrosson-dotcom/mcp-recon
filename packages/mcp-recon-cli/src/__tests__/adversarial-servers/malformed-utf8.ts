@@ -15,7 +15,7 @@
  * 0x80..0xFF bytes that would otherwise be re-encoded by Node's
  * string→stdout pipeline.
  */
-import { type JsonRpcRequest, initializeResponse } from "./_lib.js";
+import { initializeResponse, type JsonRpcRequest } from "./_lib.js";
 
 let buffer = "";
 process.stdin.setEncoding("utf8");

@@ -24,18 +24,15 @@
 import * as fs from "node:fs";
 import * as os from "node:os";
 import * as path from "node:path";
-
+import type { Client } from "@modelcontextprotocol/sdk/client/index.js";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
-
 import {
-	INVENTORY_SCHEMA,
 	closeClient,
 	enumerate,
+	INVENTORY_SCHEMA,
 	openClient,
 	parseServerSpec,
 } from "../index.js";
-
-import type { Client } from "@modelcontextprotocol/sdk/client/index.js";
 
 let sandbox: string;
 let client: Client;

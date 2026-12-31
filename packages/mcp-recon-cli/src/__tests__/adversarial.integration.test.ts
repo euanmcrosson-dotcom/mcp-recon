@@ -19,20 +19,17 @@
 
 import * as path from "node:path";
 import { fileURLToPath } from "node:url";
-
+import type { Client } from "@modelcontextprotocol/sdk/client/index.js";
 import { afterEach, describe, expect, it } from "vitest";
-
 import {
-	DEFAULT_MAX_DESCRIPTION_CHARS,
-	TRUNCATION_MARKER,
 	closeClient,
+	DEFAULT_MAX_DESCRIPTION_CHARS,
 	enumerate,
 	openClient,
 	parseServerSpec,
 	renderMarkdown,
+	TRUNCATION_MARKER,
 } from "../index.js";
-
-import type { Client } from "@modelcontextprotocol/sdk/client/index.js";
 
 // __dirname-equivalent for ESM. Vitest resolves this against the
 // source file. The fixtures live alongside this test in the

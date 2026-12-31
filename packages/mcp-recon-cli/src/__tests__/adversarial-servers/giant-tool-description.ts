@@ -7,8 +7,8 @@
  * but not let it bloat the report unboundedly.
  */
 import {
-	type JsonRpcRequest,
 	initializeResponse,
+	type JsonRpcRequest,
 	runStdioLoop,
 } from "./_lib.js";
 

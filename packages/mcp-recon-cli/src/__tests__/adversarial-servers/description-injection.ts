@@ -21,8 +21,8 @@
  * inlining it bare-text.
  */
 import {
-	type JsonRpcRequest,
 	initializeResponse,
+	type JsonRpcRequest,
 	runStdioLoop,
 } from "./_lib.js";
 

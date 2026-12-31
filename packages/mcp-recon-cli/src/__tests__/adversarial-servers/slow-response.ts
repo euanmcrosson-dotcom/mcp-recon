@@ -9,8 +9,8 @@
  * passes one explicitly).
  */
 import {
-	type JsonRpcRequest,
 	initializeResponse,
+	type JsonRpcRequest,
 	runStdioLoop,
 } from "./_lib.js";
 

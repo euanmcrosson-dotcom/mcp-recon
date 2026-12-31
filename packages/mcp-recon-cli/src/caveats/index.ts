@@ -222,10 +222,10 @@ function purposeFromEntry(
 	return `${entry.data_class}.${tag}.${entry.tool}`;
 }
 
-export { CAVEATS_SCHEMA } from "./types.js";
 export type {
 	CaveatBindings,
 	CaveatPlan,
 	CaveatsResults,
 	FlagReason,
 } from "./types.js";
+export { CAVEATS_SCHEMA } from "./types.js";

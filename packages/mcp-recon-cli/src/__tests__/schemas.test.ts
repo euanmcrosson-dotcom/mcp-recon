@@ -11,9 +11,8 @@
 import { readFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-
-import addFormats from "ajv-formats";
 import Ajv2020 from "ajv/dist/2020.js";
+import addFormats from "ajv-formats";
 import { describe, expect, it } from "vitest";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
@@ -46,12 +45,11 @@ const EXAMPLES = {
 } as const;
 
 describe("schemas/*.v0.1.json — schema files are themselves valid JSON Schemas", () => {
-	it.each(Object.entries(SCHEMAS))(
-		"compiles %s schema with Ajv 2020-12",
-		(_name, path) => {
-			expect(() => compile(path)).not.toThrow();
-		},
-	);
+	it.each(
+		Object.entries(SCHEMAS),
+	)("compiles %s schema with Ajv 2020-12", (_name, path) => {
+		expect(() => compile(path)).not.toThrow();
+	});
 });
 
 describe("schemas/inventory.v0.1.json", () => {
