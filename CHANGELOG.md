@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.0.14] — 2026-12-31
+
 ### Added
 
 - **R11 — tool poisoning.** New deterministic, description-only rule
