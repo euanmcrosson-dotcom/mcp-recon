@@ -263,28 +263,27 @@ interface BenchRow {
 }
 
 function rowFromBench(group: string, task: import("tinybench").Task): BenchRow {
-  // tinybench reports times in *milliseconds*. `samples` is the array of
-  // per-iteration durations (also ms). We compute median/p95 ourselves
-  // since the public API on the version in use isn't guaranteed to expose
-  // them on every release.
-  const r = task.result!;
-  const samples = (r.samples ?? []).slice().sort((a, b) => a - b);
-  const median =
-    samples.length === 0
-      ? r.mean
-      : samples[Math.floor(samples.length / 2)] ?? r.mean;
+  // tinybench 6 reports latency in *milliseconds* under `result.latency`
+  // and ops/sec under `result.throughput`. It exposes p50 but not p95, so
+  // p95 comes from the retained samples (the Bench sets retainSamples).
+  const r = task.result;
+  if (r.state !== "completed") {
+    throw new Error(`bench task ${group}/${task.name} did not complete: ${r.state}`);
+  }
+  const lat = r.latency;
+  const samples = lat.samples ?? [];
   const p95 =
     samples.length === 0
-      ? r.mean
-      : samples[Math.min(samples.length - 1, Math.floor(samples.length * 0.95))] ?? r.mean;
+      ? lat.mean
+      : samples[Math.min(samples.length - 1, Math.floor(samples.length * 0.95))] ?? lat.mean;
   return {
     group,
     task: task.name,
-    meanMs: r.mean,
-    medianMs: median,
+    meanMs: lat.mean,
+    medianMs: lat.p50,
     p95Ms: p95,
-    opsPerSec: r.hz,
-    samples: r.samples?.length ?? 0,
+    opsPerSec: r.throughput.mean,
+    samples: samples.length,
   };
 }
 
@@ -302,43 +301,39 @@ async function main(): Promise<void> {
   const fixtures = SERVERS.map(loadFixture);
 
   // Pure-function bench: classify (no fuzz)
-  const benchClassify = new Bench({ time: 250, iterations: 100, warmupIterations: 10 });
+  const benchClassify = new Bench({ time: 250, iterations: 100, warmup: true, warmupIterations: 10, retainSamples: true });
   for (const f of fixtures) {
     benchClassify.add(`classify(${f.slug})`, () => {
       classify(f.inventory);
     });
   }
-  await benchClassify.warmup();
   await benchClassify.run();
 
   // classify with fuzz folded in
-  const benchClassifyFuzz = new Bench({ time: 250, iterations: 100, warmupIterations: 10 });
+  const benchClassifyFuzz = new Bench({ time: 250, iterations: 100, warmup: true, warmupIterations: 10, retainSamples: true });
   for (const f of fixtures) {
     benchClassifyFuzz.add(`classify+fuzz(${f.slug})`, () => {
       classify(f.inventory, f.fuzz);
     });
   }
-  await benchClassifyFuzz.warmup();
   await benchClassifyFuzz.run();
 
   // renderMarkdown
-  const benchRender = new Bench({ time: 250, iterations: 100, warmupIterations: 10 });
+  const benchRender = new Bench({ time: 250, iterations: 100, warmup: true, warmupIterations: 10, retainSamples: true });
   for (const f of fixtures) {
     benchRender.add(`renderMarkdown(${f.slug})`, () => {
       renderMarkdown({ inventory: f.inventory, classification: f.classification });
     });
   }
-  await benchRender.warmup();
   await benchRender.run();
 
   // planCaveats
-  const benchPlan = new Bench({ time: 250, iterations: 100, warmupIterations: 10 });
+  const benchPlan = new Bench({ time: 250, iterations: 100, warmup: true, warmupIterations: 10, retainSamples: true });
   for (const f of fixtures) {
     benchPlan.add(`planCaveats(${f.slug})`, () => {
       planCaveats(f.classification, f.inventory, BINDINGS);
     });
   }
-  await benchPlan.warmup();
   await benchPlan.run();
 
   // synthetic-scale: classify + planCaveats at 10/100/1000/10000
@@ -356,22 +351,20 @@ async function main(): Promise<void> {
 
   // For larger sizes, fewer iterations is fine (one call already takes
   // longer). tinybench will adapt with the time budget.
-  const benchScaleClassify = new Bench({ time: 500, iterations: 30, warmupIterations: 3 });
+  const benchScaleClassify = new Bench({ time: 500, iterations: 30, warmup: true, warmupIterations: 3, retainSamples: true });
   for (const s of synthetic) {
     benchScaleClassify.add(`classify(synthetic-n=${s.n})`, () => {
       classify(s.inventory);
     });
   }
-  await benchScaleClassify.warmup();
   await benchScaleClassify.run();
 
-  const benchScalePlan = new Bench({ time: 500, iterations: 30, warmupIterations: 3 });
+  const benchScalePlan = new Bench({ time: 500, iterations: 30, warmup: true, warmupIterations: 3, retainSamples: true });
   for (const s of syntheticClassified) {
     benchScalePlan.add(`planCaveats(synthetic-n=${s.n})`, () => {
       planCaveats(s.classification, s.inventory, BINDINGS);
     });
   }
-  await benchScalePlan.warmup();
   await benchScalePlan.run();
 
   // ─── collect ────────────────────────────────────────────────────
