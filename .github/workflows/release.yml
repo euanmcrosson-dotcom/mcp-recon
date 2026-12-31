@@ -40,8 +40,9 @@ jobs:
           - target: x86_64-apple-darwin
             # Cross-built natively on an Apple Silicon runner: Xcode's clang +
             # SDK target both arches, so `cargo build --target x86_64-apple-darwin`
-            # works without `cross`. Sidesteps the unavailable macos-13 (Intel) runner.
-            os: macos-14
+            # works without `cross`. macos-14 stopped being assigned a runner
+            # (jobs cancelled within a second), so use the same label as arm64.
+            os: macos-latest
             archive: tar.gz
           - target: x86_64-pc-windows-msvc
             os: windows-latest
@@ -53,6 +54,11 @@ jobs:
 
     steps:
       - uses: actions/checkout@v7
+        with:
+          # On workflow_dispatch, build the tag that was asked for, not the
+          # branch the dispatch ran from; otherwise the binaries carry the
+          # tag's name but another commit's code.
+          ref: ${{ github.event.inputs.tag || github.ref }}
 
       - name: setup rust
         uses: dtolnay/rust-toolchain@stable
@@ -125,6 +131,11 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
+        with:
+          # On workflow_dispatch, build the tag that was asked for, not the
+          # branch the dispatch ran from; otherwise the binaries carry the
+          # tag's name but another commit's code.
+          ref: ${{ github.event.inputs.tag || github.ref }}
 
       - uses: actions/download-artifact@v8
         with:
