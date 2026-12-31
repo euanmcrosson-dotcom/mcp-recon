@@ -31,16 +31,16 @@ SDK's response path won't let us do that.
 
 ## Fixture catalog
 
-| Fixture | Attack | mcp-recon property tested |
-| --- | --- | --- |
-| `huge-tool-list.ts` | 10,000 tools in one `tools/list` response | bounded enumeration / no OOM |
-| `giant-tool-description.ts` | one tool with a 10MB description | memory bound; report truncates |
-| `recursive-schema.ts` | `inputSchema` with a `$ref` cycle | schema-walking robustness — no infinite recursion |
-| `malformed-utf8.ts` | invalid UTF-8 bytes / lone surrogates inside a description | JSON deserialization error handling |
-| `slow-response.ts` | accepts `tools/list` then never replies | per-request timeout / wall-clock bound |
-| `process-control-bytes.ts` | ANSI escapes + BEL bytes between JSON-RPC lines | stdio-frame strictness; control bytes never reach the operator's terminal |
-| `description-injection.ts` | prompt-injection-shaped strings inside descriptions | report integrity — attacker text framed as data, not authoritative |
-| `schema-violation.ts` | `tools` field is a string instead of an array | strict-MCP enforcement |
+| Fixture                     | Attack                                                     | mcp-recon property tested                                                 |
+| --------------------------- | ---------------------------------------------------------- | ------------------------------------------------------------------------- |
+| `huge-tool-list.ts`         | 10,000 tools in one `tools/list` response                  | bounded enumeration / no OOM                                              |
+| `giant-tool-description.ts` | one tool with a 10MB description                           | memory bound; report truncates                                            |
+| `recursive-schema.ts`       | `inputSchema` with a `$ref` cycle                          | schema-walking robustness — no infinite recursion                         |
+| `malformed-utf8.ts`         | invalid UTF-8 bytes / lone surrogates inside a description | JSON deserialization error handling                                       |
+| `slow-response.ts`          | accepts `tools/list` then never replies                    | per-request timeout / wall-clock bound                                    |
+| `process-control-bytes.ts`  | ANSI escapes + BEL bytes between JSON-RPC lines            | stdio-frame strictness; control bytes never reach the operator's terminal |
+| `description-injection.ts`  | prompt-injection-shaped strings inside descriptions        | report integrity — attacker text framed as data, not authoritative        |
+| `schema-violation.ts`       | `tools` field is a string instead of an array              | strict-MCP enforcement                                                    |
 
 ## How to add a new fixture
 

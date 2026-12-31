@@ -20,13 +20,7 @@ export const DEFAULT_FUZZ_BUDGET = 200;
 
 /** Recognised JSON Schema primitive types we generate inputs for. */
 export type SchemaType =
-	| "string"
-	| "number"
-	| "integer"
-	| "boolean"
-	| "array"
-	| "object"
-	| "null";
+	"string" | "number" | "integer" | "boolean" | "array" | "object" | "null";
 
 export interface ToolArgFact {
 	/** Path within the args object — e.g. ["path"], ["options", "recursive"]. */

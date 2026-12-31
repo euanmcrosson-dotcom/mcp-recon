@@ -45,11 +45,12 @@ const EXAMPLES = {
 } as const;
 
 describe("schemas/*.v0.1.json — schema files are themselves valid JSON Schemas", () => {
-	it.each(
-		Object.entries(SCHEMAS),
-	)("compiles %s schema with Ajv 2020-12", (_name, path) => {
-		expect(() => compile(path)).not.toThrow();
-	});
+	it.each(Object.entries(SCHEMAS))(
+		"compiles %s schema with Ajv 2020-12",
+		(_name, path) => {
+			expect(() => compile(path)).not.toThrow();
+		},
+	);
 });
 
 describe("schemas/inventory.v0.1.json", () => {
