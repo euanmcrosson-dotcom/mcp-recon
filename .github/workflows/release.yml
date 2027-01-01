@@ -30,6 +30,11 @@ jobs:
           - target: x86_64-unknown-linux-gnu
             os: ubuntu-latest
             archive: tar.gz
+            # Built in cross's old-glibc image. A native ubuntu-latest build
+            # links against GLIBC_2.39, and v0.0.13 refused to start on
+            # Ubuntu 22.04, Debian 12 and RHEL 9. The cross-built aarch64
+            # binary needs only GLIBC_2.18.
+            use_cross: true
           - target: aarch64-unknown-linux-gnu
             os: ubuntu-latest
             archive: tar.gz
