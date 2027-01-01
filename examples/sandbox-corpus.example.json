@@ -47,7 +47,7 @@
     "repo_url": "https://github.com/upstash/context7"
   },
   {
-    "handle": "npm:tavily-mcp@0.2.20",
+    "handle": "npm:tavily-mcp@0.2.22",
     "name": "tavily-mcp",
     "repo_url": "https://github.com/tavily-ai/tavily-mcp"
   },
@@ -71,7 +71,7 @@
     "name": "mcp-atlassian"
   },
   {
-    "handle": "npm:firecrawl-mcp@3.20.2",
+    "handle": "npm:firecrawl-mcp@3.47.0",
     "name": "Firecrawl MCP",
     "repo_url": "https://github.com/mendableai/firecrawl-mcp-server",
     "sandbox": { "env": { "FIRECRAWL_API_KEY": "fc-capframe-sandbox-probe" } }
@@ -159,5 +159,10 @@
     "name": "currents-mcp",
     "repo_url": "https://github.com/currents-dev/currents-mcp",
     "sandbox": { "env": { "CURRENTS_API_KEY": "capframe-sandbox-probe" } }
+  },
+  {
+    "handle": "npm:@e2b/mcp-server@0.2.3",
+    "name": "E2B MCP",
+    "repo_url": "https://github.com/e2b-dev/mcp-server"
   }
 ]

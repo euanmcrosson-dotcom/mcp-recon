@@ -87,7 +87,7 @@
     "repo_url": "https://github.com/stripe/ai"
   },
   {
-    "handle": "npm:tavily-mcp@0.2.20",
+    "handle": "npm:tavily-mcp@0.2.22",
     "name": "tavily-mcp",
     "repo_url": "https://github.com/tavily-ai/tavily-mcp"
   },
@@ -140,7 +140,7 @@
     "repo_url": "https://github.com/elastic/mcp-server-elasticsearch"
   },
   {
-    "handle": "npm:firecrawl-mcp@3.20.1",
+    "handle": "npm:firecrawl-mcp@3.47.0",
     "name": "firecrawl-mcp",
     "repo_url": "https://github.com/firecrawl/firecrawl-mcp-server"
   },
@@ -193,7 +193,7 @@
     "repo_url": "https://github.com/apify/apify-mcp-server"
   },
   {
-    "handle": "npm:obsidian-mcp@1.0.6",
+    "handle": "npm:obsidian-mcp@2.0.1",
     "name": "obsidian-mcp",
     "repo_url": "https://github.com/StevenStavrakis/obsidian-mcp"
   },
