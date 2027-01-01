@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.0.15] — 2027-01-01
+
+### Fixed
+
+- **Linux x86_64 binary now runs on glibc older than 2.39.** It was built natively on ubuntu-latest, so v0.0.13 would not start on Ubuntu 22.04, Debian 12 or RHEL 9 (v0.0.14 ran there with a warning). It is now built with `cross` like the aarch64 binary.
+
 ## [0.0.14] — 2026-12-31
 
 ### Added
